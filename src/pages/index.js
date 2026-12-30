@@ -1,45 +1,38 @@
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import About from '../components/About.mdx';
 import styles from './index.module.css';
 
-const stories = [
-  {
-    title: 'The Unwritten Yuga',
-    genre: 'Mythological fiction',
-    path: '/articles/the-unwritten-yuga',
-    image: require('@site/articles/images/story-1.png').default,
-  },
-  {
-    title: 'The Park Between Two Worlds',
-    genre: 'Personal essay',
-    path: '/articles/the-park-between-two-worlds',
-    image: require('@site/articles/images/story-4.png').default,
-  },
+const sections = [
+  {title: 'Resume', icon: 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4'},
+  {title: 'Tetragon Documentation', to: '/docs/docs/', icon: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'},
+  {title: 'Creative Articles & Blogs', to: '/articles/', icon: 'M4 20l4-1L21 6l-3-3L5 16z M15 6l3 3 M12 21h9'},
 ];
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
   return (
-    <Layout title={siteConfig.title} description={siteConfig.tagline}>
+    <Layout title="About Me" description="I simplify complex technology through clear, structured, and user-focused documentation.">
       <main className={styles.portfolio}>
         <header>
-          <h1>{siteConfig.title}</h1>
-          <p>{siteConfig.tagline}</p>
-          <Link className="button button--primary" to="/docs/docs">
-            Explore Tetragon documentation
-          </Link>
+          <p className={styles.label}>About Me</p>
+          <h1>Murali Kathirmani</h1>
+          <p className={styles.tagline}>An engineer by education, a technical writer by profession, and a storyteller by choice.</p>
         </header>
-        <h2><Link to="/articles">Creative Articles</Link></h2>
-        <div className={styles.stories}>
-          {stories.map(({title, genre, path, image}) => (
-            <Link key={path} to={path}>
-              <img src={image} alt="" />
-              <small>{genre}</small>
-              <h3>{title}</h3>
-            </Link>
-          ))}
-        </div>
+        <nav className={styles.tiles} aria-label="Explore my portfolio">
+          {sections.map(({title, icon, to}) => {
+            const Tile = to ? Link : 'div';
+            return (
+              <Tile key={title} to={to} className={styles.tile}>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+                <strong>{title}</strong>
+                {to ? <span aria-hidden="true">&rarr;</span> : <small>Coming soon</small>}
+              </Tile>
+            );
+          })}
+        </nav>
+        <article className={styles.bio}><About /></article>
       </main>
     </Layout>
   );
