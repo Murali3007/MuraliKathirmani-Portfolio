@@ -1,6 +1,6 @@
 ---
 title: The Park Between Two Worlds
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 By Murali Kathirmani · [Originally published on Medium](https://medium.com/@murali.kathirmani/the-park-between-two-worlds-13fe06241c0b)

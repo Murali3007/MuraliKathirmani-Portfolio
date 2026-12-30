@@ -1,6 +1,6 @@
 ---
 title: The Unwritten Yuga
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 By Murali Kathirmani · [Originally published on Medium](https://medium.com/@murali.kathirmani/the-unwritten-yuga-9390b1027bc8)
