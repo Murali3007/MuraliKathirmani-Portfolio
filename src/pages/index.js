@@ -1,4 +1,5 @@
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import About from '../components/About.mdx';
 import styles from './index.module.css';
@@ -15,6 +16,9 @@ export default function Home() {
     <Layout title="About Me" description="I simplify complex technology through clear, structured, and user-focused documentation.">
       <main className={styles.portfolio}>
         <header>
+          <div className={styles.portrait}>
+            <img src={useBaseUrl('/img/murali-kathirmani.jpeg')} alt="Murali Kathirmani" width="768" height="768" />
+          </div>
           <p className={styles.label}>About Me</p>
           <h1>Murali Kathirmani</h1>
           <p className={styles.tagline}>An engineer by education, a technical writer by profession, and a storyteller by choice.</p>

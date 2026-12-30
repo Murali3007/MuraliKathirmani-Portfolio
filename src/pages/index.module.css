@@ -8,6 +8,23 @@
   text-align: center;
 }
 
+.portrait {
+  width: clamp(9rem, 18vw, 12rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1.25rem;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--doc-card-border);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.7);
+  transform-origin: 57% 0;
+}
+
 .label {
   color: var(--ifm-color-primary);
   text-transform: uppercase;
