@@ -4,8 +4,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "Murali's Version of Tetragon",
-  tagline: 'Tetragon Documentation',
+  title: "Murali Kathirmani's Portfolio",
+  tagline: 'Technical documentation, fiction, and personal essays',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -26,6 +26,18 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'articles',
+        path: 'articles',
+        routeBasePath: 'articles',
+        sidebarPath: './articles.sidebars.js',
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
@@ -37,7 +49,6 @@ const config = {
           sidebarPath: './sidebars.js',
         },
 
-        // We don't need the Docusaurus blog for this project.
         blog: false,
 
         theme: {
@@ -55,7 +66,7 @@ const config = {
       },
 
       navbar: {
-        title: "Murali's Version of Tetragon",
+        title: "Murali Kathirmani's Portfolio",
 
         items: [
           {
@@ -63,6 +74,11 @@ const config = {
             sidebarId: 'tutorialSidebar',
             position: 'left',
             label: 'Documentation',
+          },
+          {
+            to: '/articles',
+            label: 'Creative Articles',
+            position: 'left',
           },
           {
             href: 'https://github.com/Murali3007/tertragon-updated-site',
@@ -90,6 +106,10 @@ const config = {
             ],
           },
           {
+            title: 'Writing',
+            items: [{label: 'Creative Articles', to: '/articles'}],
+          },
+          {
             title: 'Source',
             items: [
               {
@@ -100,7 +120,7 @@ const config = {
           },
         ],
 
-        copyright: `Copyright © ${new Date().getFullYear()} Murali's Version of Tetragon. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Murali Kathirmani's Portfolio. Built with Docusaurus.`,
       },
 
       prism: {
