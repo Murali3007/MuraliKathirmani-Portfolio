@@ -10,13 +10,13 @@ weight: 10
     <p className="banner__content">
       Quickly get started and learn how to install, deploy and configure it
     </p>
-    <a className="banner__link" href="/tertragon-updated-site/docs/docs/getting-started/">
+    <a className="banner__link" href="/MuraliKathirmani-Portfolio/docs/docs/getting-started/">
       Getting started
     </a>
   </div>
   <img
     className="banner__mascot"
-    src="/tertragon-updated-site/images/tetragon-shield.png"
+    src="/MuraliKathirmani-Portfolio/images/tetragon-shield.png"
     width="200"
     height="250"
     alt="Tetragon Shield"

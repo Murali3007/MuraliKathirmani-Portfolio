@@ -22,7 +22,7 @@ individual hosts.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/smart_observability.png"
+    src="/MuraliKathirmani-Portfolio/images/smart_observability.png"
     width="800px"
     alt="A diagram showing Tetragon capabilities"
   />
@@ -131,7 +131,7 @@ measures and monitoring mechanisms.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/kubernetes-workload.png"
+    src="/MuraliKathirmani-Portfolio/images/kubernetes-workload.png"
     width="800px"
     alt="workload attacker illustration"
   />
@@ -189,7 +189,7 @@ event-processing resources.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/limited-host.png"
+    src="/MuraliKathirmani-Portfolio/images/limited-host.png"
     width="800px"
     alt="Limited privilege host attacker illustration"
   />
@@ -268,7 +268,7 @@ model.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/kubernetes-api.png"
+    src="/MuraliKathirmani-Portfolio/images/kubernetes-api.png"
     width="800px"
     alt="Kubernetes API Server Attacker illustration"
   />
@@ -312,7 +312,7 @@ security model. As a result:
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/root.png"
+    src="/MuraliKathirmani-Portfolio/images/root.png"
     width="800px"
     alt="Root-Equivalent Host Attacker Diagram"
   />
@@ -363,7 +363,7 @@ privileges for cluster-wide policy manipulation.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/kubernetes-network.png"
+    src="/MuraliKathirmani-Portfolio/images/kubernetes-network.png"
     width="800px"
     alt="Network Attacker Diagram"
   />

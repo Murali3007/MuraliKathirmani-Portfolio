@@ -21,7 +21,7 @@ workloads.
 
 <figure>
   <img
-    src="/tertragon-updated-site/images/smart_observability.png"
+    src="/MuraliKathirmani-Portfolio/images/smart_observability.png"
     width="800px"
     alt="A diagram showing Tetragon capabilities and how it interacts with Kubernetes, the kernel and other metrics, logging, tracing or events systems"
   />

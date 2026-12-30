@@ -12,12 +12,11 @@ const config = {
     v4: true,
   },
 
-  // We will update these when we deploy the site.
   url: 'https://murali3007.github.io',
-  baseUrl: '/tertragon-updated-site/',
+  baseUrl: '/MuraliKathirmani-Portfolio/',
 
   organizationName: 'Murali3007',
-  projectName: 'tertragon-updated-site',
+  projectName: 'MuraliKathirmani-Portfolio',
 
   onBrokenLinks: 'warn',
 
@@ -81,7 +80,7 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://github.com/Murali3007/tertragon-updated-site',
+            href: 'https://github.com/Murali3007/MuraliKathirmani-Portfolio',
             label: 'GitHub',
             position: 'right',
           },
@@ -114,7 +113,7 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/Murali3007/tertragon-updated-site',
+                href: 'https://github.com/Murali3007/MuraliKathirmani-Portfolio',
               },
             ],
           },
