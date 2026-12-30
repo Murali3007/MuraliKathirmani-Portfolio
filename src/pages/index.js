@@ -19,6 +19,7 @@ export default function Home() {
           <h1>Murali Kathirmani</h1>
           <p className={styles.tagline}>An engineer by education, a technical writer by profession, and a storyteller by choice.</p>
         </header>
+        <article className={styles.bio}><About /></article>
         <nav className={styles.tiles} aria-label="Explore my portfolio">
           {sections.map(({title, icon, to}) => {
             const Tile = to ? Link : 'div';
@@ -33,7 +34,6 @@ export default function Home() {
             );
           })}
         </nav>
-        <article className={styles.bio}><About /></article>
       </main>
     </Layout>
   );

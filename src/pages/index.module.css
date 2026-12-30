@@ -4,6 +4,7 @@
 }
 
 .portfolio header {
+  margin-bottom: 2.5rem;
   text-align: center;
 }
 
@@ -37,7 +38,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  margin: 2.5rem 0 3rem;
+  margin-top: 3rem;
 }
 
 .tile {
@@ -96,7 +97,7 @@ a.tile:hover, a.tile:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .tiles { grid-template-columns: 1fr; gap: .65rem; margin: 2rem 0; }
+  .tiles { grid-template-columns: 1fr; gap: .65rem; margin-top: 2rem; }
   .tile { grid-template-columns: auto 1fr auto; padding: 1rem; }
   .tile svg { grid-column: auto; }
 }
