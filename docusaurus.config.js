@@ -117,6 +117,16 @@ const config = {
               },
             ],
           },
+          {
+            title: 'Connect',
+            items: [
+              {
+                label: 'LinkedIn',
+                href: 'https://www.linkedin.com/in/murali-kathirmani/',
+                className: 'footer-linkedin',
+              },
+            ],
+          },
         ],
 
         copyright: `Copyright © ${new Date().getFullYear()} Murali Kathirmani's Portfolio. Built with Docusaurus.`,

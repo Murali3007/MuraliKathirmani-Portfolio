@@ -110,6 +110,16 @@ html[data-theme] {
 .markdown table { font-size: .95rem; }
 .menu { font-size: .92rem; }
 
+.footer-linkedin::after {
+  content: '';
+  display: block;
+  width: 123px;
+  height: 123px;
+  margin-top: .6rem;
+  background: white url('../../static/img/linkedin-qr.png') center / contain no-repeat;
+  border-radius: 4px;
+}
+
 @media (max-width: 480px) {
   .navbar__title { font-size: .88rem; }
   .markdown { font-size: 1.05rem; }
