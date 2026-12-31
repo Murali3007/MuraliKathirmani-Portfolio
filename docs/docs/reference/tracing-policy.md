@@ -1,8 +1,10 @@
 ---
 title: "Tracing Policy"
-description: "This reference documentation is generated from the Tracing Policy CRD specification, detailing its fields and usage."
+description: "Look up Tetragon TracingPolicy and TracingPolicyNamespaced fields, types and required values."
 weight: 5
 ---
+
+This schema reference is adapted from the [Tetragon CRD reference](https://tetragon.io/docs/reference/tracing-policy/). Check field support against the CRDs installed in your cluster.
 
 A [TracingPolicy](#tracingpolicy) is a user-configurable Kubernetes custom
 resource (CR) that defines how Tetragon observes events in both the kernel
@@ -37,16 +39,8 @@ Resource Types:
 - [TracingPolicy](#tracingpolicy)   
 - [TracingPolicyNamespaced](#tracingpolicynamespaced)
 
-   
-
 ## TracingPolicy
-<sup><sup>[↩ Parent](#ciliumiov1alpha1 )</sup></sup>
-
-
-
-
-
-
+[↩ Parent](#ciliumiov1alpha1 )
 
 <table>
     <thead>
@@ -86,7 +80,7 @@ Resource Types:
 
 
 ### TracingPolicy.spec
-<sup><sup>[↩ Parent](#tracingpolicy)</sup></sup>
+[↩ Parent](#tracingpolicy)
 
 
 Tracing policy specification.
@@ -131,7 +125,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -226,7 +220,7 @@ in probes/hooks selectors by their names.<br/>
 
 
 ### TracingPolicy.spec.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
+[↩ Parent](#tracingpolicyspec)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -264,7 +258,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeccontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeccontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -311,10 +305,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.enforcers[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -337,10 +328,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.fentries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -441,10 +429,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindex)
 
 <table>
     <thead>
@@ -556,10 +541,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindex)
 
 <table>
     <thead>
@@ -671,7 +653,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindex)
 
 
 Conditions for ignoring this kprobe
@@ -697,7 +679,7 @@ Conditions for ignoring this kprobe
 
 
 ### TracingPolicy.spec.fentries[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindex)
 
 
 A return argument to include in the trace output.
@@ -812,7 +794,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -955,10 +937,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1136,10 +1115,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1190,10 +1166,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1234,7 +1207,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -1262,10 +1235,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1316,10 +1286,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1370,10 +1337,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1417,10 +1381,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1471,10 +1432,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1506,10 +1464,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1550,10 +1505,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1603,10 +1555,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1647,10 +1596,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1828,10 +1774,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -1882,7 +1825,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindex)
 
 
 Workloads to match
@@ -1913,7 +1856,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -1928,7 +1871,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -1966,7 +1909,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -2013,7 +1956,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -2049,7 +1992,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -2096,7 +2039,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -2131,7 +2074,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.fentries[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecfentriesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -2178,7 +2121,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
+[↩ Parent](#tracingpolicyspec)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -2214,7 +2157,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspechostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspechostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -2261,10 +2204,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -2365,10 +2305,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindex)
 
 <table>
     <thead>
@@ -2480,10 +2417,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindex)
 
 <table>
     <thead>
@@ -2595,7 +2529,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindex)
 
 
 Conditions for ignoring this kprobe
@@ -2621,7 +2555,7 @@ Conditions for ignoring this kprobe
 
 
 ### TracingPolicy.spec.kprobes[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindex)
 
 
 A return argument to include in the trace output.
@@ -2736,7 +2670,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -2879,10 +2813,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3060,10 +2991,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3114,10 +3042,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3158,7 +3083,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -3186,10 +3111,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3240,10 +3162,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3294,10 +3213,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3341,10 +3257,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3395,10 +3308,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3430,10 +3340,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3474,10 +3381,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3527,10 +3431,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3571,10 +3472,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3752,10 +3650,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -3806,7 +3701,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindex)
 
 
 Workloads to match
@@ -3837,7 +3732,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -3852,7 +3747,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -3890,7 +3785,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -3937,7 +3832,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -3973,7 +3868,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -4020,7 +3915,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -4055,7 +3950,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.kprobes[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeckprobesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -4102,10 +3997,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.lists[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -4158,10 +4050,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -4214,10 +4103,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindex)
 
 <table>
     <thead>
@@ -4329,7 +4215,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -4472,10 +4358,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4653,10 +4536,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4707,10 +4587,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4751,7 +4628,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -4779,10 +4656,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4833,10 +4707,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4887,10 +4758,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4934,10 +4802,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -4988,10 +4853,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5023,10 +4885,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5067,10 +4926,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5120,10 +4976,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5164,10 +5017,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5345,10 +5195,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -5399,7 +5246,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindex)
 
 
 Workloads to match
@@ -5430,7 +5277,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -5445,7 +5292,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -5483,7 +5330,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -5530,7 +5377,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -5566,7 +5413,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -5613,7 +5460,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -5648,7 +5495,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.lsmhooks[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspeclsmhooksindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -5695,7 +5542,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.nodeSelector
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
+[↩ Parent](#tracingpolicyspec)
 
 
 NodeSelector selects the nodes, by label, on which Tetragon agents load
@@ -5739,7 +5586,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.nodeSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecnodeselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecnodeselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -5786,10 +5633,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.options[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -5819,7 +5663,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
+[↩ Parent](#tracingpolicyspec)
 
 
 PodSelector selects pods that this policy applies to
@@ -5854,7 +5698,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecpodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecpodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -5901,7 +5745,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
+[↩ Parent](#tracingpolicyspec)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -6044,10 +5888,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6225,10 +6066,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6279,10 +6117,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6323,7 +6158,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 
 Match CEL expression. The CEL expression may include:
@@ -6351,10 +6186,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6405,10 +6237,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6459,10 +6288,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6506,10 +6332,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6560,10 +6383,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6595,10 +6415,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6639,10 +6456,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6692,10 +6506,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6736,10 +6547,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6917,10 +6725,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -6971,7 +6776,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskey)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskey)
 
 
 Workloads to match
@@ -7002,7 +6807,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -7017,7 +6822,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -7055,7 +6860,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -7102,7 +6907,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -7138,7 +6943,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -7185,7 +6990,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -7220,7 +7025,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.selectorsMacros[key].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecselectorsmacroskeymatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -7267,10 +7072,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -7337,10 +7139,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindex)
 
 <table>
     <thead>
@@ -7452,7 +7251,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -7595,10 +7394,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -7776,10 +7572,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -7830,10 +7623,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -7874,7 +7664,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -7902,10 +7692,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -7956,10 +7743,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8010,10 +7794,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8057,10 +7838,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8111,10 +7889,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8146,10 +7921,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8190,10 +7962,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8243,10 +8012,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8287,10 +8053,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8468,10 +8231,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -8522,7 +8282,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindex)
 
 
 Workloads to match
@@ -8553,7 +8313,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -8568,7 +8328,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -8606,7 +8366,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -8653,7 +8413,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -8689,7 +8449,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -8736,7 +8496,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -8771,7 +8531,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.tracepoints[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspectracepointsindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -8818,10 +8578,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -8949,10 +8706,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindex)
 
 <table>
     <thead>
@@ -9064,10 +8818,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindex)
 
 <table>
     <thead>
@@ -9179,7 +8930,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindex)
 
 
 Conditions for ignoring this uprobe
@@ -9205,7 +8956,7 @@ Conditions for ignoring this uprobe
 
 
 ### TracingPolicy.spec.uprobes[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindex)
 
 
 A return argument to include in the trace output.
@@ -9320,7 +9071,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -9463,10 +9214,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9644,10 +9392,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9698,10 +9443,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9742,7 +9484,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -9770,10 +9512,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9824,10 +9563,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9878,10 +9614,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9925,10 +9658,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -9979,10 +9709,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10014,10 +9741,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10058,10 +9782,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10111,10 +9832,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10155,10 +9873,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10336,10 +10051,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -10390,7 +10102,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindex)
 
 
 Workloads to match
@@ -10421,7 +10133,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -10436,7 +10148,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -10474,7 +10186,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -10521,7 +10233,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -10557,7 +10269,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -10604,7 +10316,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -10639,7 +10351,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.uprobes[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecuprobesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -10686,10 +10398,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.usdts[index]
-<sup><sup>[↩ Parent](#tracingpolicyspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspec)
 
 <table>
     <thead>
@@ -10763,10 +10472,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindex)
 
 <table>
     <thead>
@@ -10878,7 +10584,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -11021,10 +10727,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11202,10 +10905,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11256,10 +10956,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11300,7 +10997,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -11328,10 +11025,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11382,10 +11076,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11436,10 +11127,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11483,10 +11171,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11537,10 +11222,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11572,10 +11254,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11616,10 +11295,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11669,10 +11345,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11713,10 +11386,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11894,10 +11564,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -11948,7 +11615,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindex)
 
 
 Workloads to match
@@ -11979,7 +11646,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -11994,7 +11661,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -12032,7 +11699,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -12079,7 +11746,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -12115,7 +11782,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -12162,7 +11829,7 @@ merge patch.<br/>
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -12197,7 +11864,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicy.spec.usdts[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicyspecusdtsindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -12243,13 +11910,7 @@ merge patch.<br/>
 </table>    
 
 ## TracingPolicyNamespaced
-<sup><sup>[↩ Parent](#ciliumiov1alpha1 )</sup></sup>
-
-
-
-
-
-
+[↩ Parent](#ciliumiov1alpha1 )
 
 <table>
     <thead>
@@ -12289,7 +11950,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec
-<sup><sup>[↩ Parent](#tracingpolicynamespaced)</sup></sup>
+[↩ Parent](#tracingpolicynamespaced)
 
 
 Tracing policy specification.
@@ -12334,7 +11995,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -12429,7 +12090,7 @@ in probes/hooks selectors by their names.<br/>
 
 
 ### TracingPolicyNamespaced.spec.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspec)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -12467,7 +12128,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeccontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeccontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -12514,10 +12175,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.enforcers[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -12540,10 +12198,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -12644,10 +12299,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindex)
 
 <table>
     <thead>
@@ -12759,10 +12411,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindex)
 
 <table>
     <thead>
@@ -12874,7 +12523,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindex)
 
 
 Conditions for ignoring this kprobe
@@ -12900,7 +12549,7 @@ Conditions for ignoring this kprobe
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindex)
 
 
 A return argument to include in the trace output.
@@ -13015,7 +12664,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -13158,10 +12807,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13339,10 +12985,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13393,10 +13036,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13437,7 +13077,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -13465,10 +13105,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13519,10 +13156,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13573,10 +13207,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13620,10 +13251,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13674,10 +13302,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13709,10 +13334,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13753,10 +13375,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13806,10 +13425,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -13850,10 +13466,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -14031,10 +13644,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 <table>
     <thead>
@@ -14085,7 +13695,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindex)
 
 
 Workloads to match
@@ -14116,7 +13726,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -14131,7 +13741,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -14169,7 +13779,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -14216,7 +13826,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -14252,7 +13862,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -14299,7 +13909,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -14334,7 +13944,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.fentries[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecfentriesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -14381,7 +13991,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspec)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -14417,7 +14027,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspechostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspechostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -14464,10 +14074,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -14568,10 +14175,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindex)
 
 <table>
     <thead>
@@ -14683,10 +14287,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindex)
 
 <table>
     <thead>
@@ -14798,7 +14399,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindex)
 
 
 Conditions for ignoring this kprobe
@@ -14824,7 +14425,7 @@ Conditions for ignoring this kprobe
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindex)
 
 
 A return argument to include in the trace output.
@@ -14939,7 +14540,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -15082,10 +14683,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15263,10 +14861,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15317,10 +14912,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15361,7 +14953,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -15389,10 +14981,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15443,10 +15032,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15497,10 +15083,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15544,10 +15127,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15598,10 +15178,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15633,10 +15210,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15677,10 +15251,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15730,10 +15301,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15774,10 +15342,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -15955,10 +15520,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -16009,7 +15571,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindex)
 
 
 Workloads to match
@@ -16040,7 +15602,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -16055,7 +15617,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -16093,7 +15655,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -16140,7 +15702,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -16176,7 +15738,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -16223,7 +15785,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -16258,7 +15820,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.kprobes[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeckprobesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -16305,10 +15867,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lists[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -16361,10 +15920,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -16417,10 +15973,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindex)
 
 <table>
     <thead>
@@ -16532,7 +16085,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -16675,10 +16228,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -16856,10 +16406,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -16910,10 +16457,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -16954,7 +16498,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -16982,10 +16526,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17036,10 +16577,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17090,10 +16628,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17137,10 +16672,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17191,10 +16723,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17226,10 +16755,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17270,10 +16796,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17323,10 +16846,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17367,10 +16887,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17548,10 +17065,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 <table>
     <thead>
@@ -17602,7 +17116,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindex)
 
 
 Workloads to match
@@ -17633,7 +17147,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -17648,7 +17162,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -17686,7 +17200,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -17733,7 +17247,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -17769,7 +17283,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -17816,7 +17330,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -17851,7 +17365,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.lsmhooks[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspeclsmhooksindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -17898,7 +17412,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.nodeSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspec)
 
 
 NodeSelector selects the nodes, by label, on which Tetragon agents load
@@ -17942,7 +17456,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.nodeSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecnodeselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecnodeselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -17989,10 +17503,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.options[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -18022,7 +17533,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspec)
 
 
 PodSelector selects pods that this policy applies to
@@ -18057,7 +17568,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecpodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecpodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -18104,7 +17615,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspec)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -18247,10 +17758,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18428,10 +17936,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18482,10 +17987,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18526,7 +18028,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 
 Match CEL expression. The CEL expression may include:
@@ -18554,10 +18056,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18608,10 +18107,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18662,10 +18158,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18709,10 +18202,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18763,10 +18253,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18798,10 +18285,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18842,10 +18326,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18895,10 +18376,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -18939,10 +18417,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -19120,10 +18595,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 <table>
     <thead>
@@ -19174,7 +18646,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskey)
 
 
 Workloads to match
@@ -19205,7 +18677,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -19220,7 +18692,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -19258,7 +18730,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -19305,7 +18777,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -19341,7 +18813,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -19388,7 +18860,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -19423,7 +18895,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.selectorsMacros[key].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecselectorsmacroskeymatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -19470,10 +18942,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -19540,10 +19009,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindex)
 
 <table>
     <thead>
@@ -19655,7 +19121,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -19798,10 +19264,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -19979,10 +19442,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20033,10 +19493,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20077,7 +19534,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -20105,10 +19562,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20159,10 +19613,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20213,10 +19664,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20260,10 +19708,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20314,10 +19759,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20349,10 +19791,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20393,10 +19832,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20446,10 +19882,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20490,10 +19923,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20671,10 +20101,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 <table>
     <thead>
@@ -20725,7 +20152,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindex)
 
 
 Workloads to match
@@ -20756,7 +20183,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -20771,7 +20198,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -20809,7 +20236,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -20856,7 +20283,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -20892,7 +20319,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -20939,7 +20366,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -20974,7 +20401,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.tracepoints[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspectracepointsindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -21021,10 +20448,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -21152,10 +20576,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindex)
 
 <table>
     <thead>
@@ -21267,10 +20688,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].data[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindex)
 
 <table>
     <thead>
@@ -21382,7 +20800,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].ignore
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindex)
 
 
 Conditions for ignoring this uprobe
@@ -21408,7 +20826,7 @@ Conditions for ignoring this uprobe
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].returnArg
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindex)
 
 
 A return argument to include in the trace output.
@@ -21523,7 +20941,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -21666,10 +21084,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -21847,10 +21262,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -21901,10 +21313,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -21945,7 +21354,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -21973,10 +21382,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22027,10 +21433,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22081,10 +21484,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22128,10 +21528,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22182,10 +21579,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22217,10 +21611,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22261,10 +21652,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22314,10 +21702,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22358,10 +21743,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22539,10 +21921,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 <table>
     <thead>
@@ -22593,7 +21972,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindex)
 
 
 Workloads to match
@@ -22624,7 +22003,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -22639,7 +22018,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -22677,7 +22056,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -22724,7 +22103,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -22760,7 +22139,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -22807,7 +22186,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -22842,7 +22221,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.uprobes[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecuprobesindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -22889,10 +22268,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspec)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspec)
 
 <table>
     <thead>
@@ -22966,10 +22342,7 @@ Maximum of 16 Tags are supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].args[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindex)
 
 <table>
     <thead>
@@ -23081,7 +22454,7 @@ This field is used only for char_buf and char_iovec types.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindex)
 
 
 KProbeSelector selects function calls for kprobe based on PIDs and function arguments. The
@@ -23224,10 +22597,7 @@ Indexes are zero-based and exclude argv[0].<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23405,10 +22775,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23459,10 +22826,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23503,7 +22867,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchCEL
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 
 Match CEL expression. The CEL expression may include:
@@ -23531,10 +22895,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchCapabilities[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23585,10 +22946,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchCapabilityChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23639,10 +22997,7 @@ Match CEL expression. The CEL expression may include:
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchCmdArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23686,10 +23041,7 @@ are zero-based and exclude argv[0], which is represented by the binary.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchData[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23740,10 +23092,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchNamespaceChanges[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23775,10 +23124,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchNamespaces[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23819,10 +23165,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchPIDs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23872,10 +23215,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchParentBinaries[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -23916,10 +23256,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchReturnActions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -24097,10 +23434,7 @@ Only valid with the post action and with a rateLimit specified.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchReturnArgs[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
-
-
-
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 <table>
     <thead>
@@ -24151,7 +23485,7 @@ Note: The CelExpr operator is deprecated and will be removed in Tetragon OSS v1.
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindex)
 
 
 Workloads to match
@@ -24182,7 +23516,7 @@ Currently, only the "name" field is supported.<br/>
           HostSelector selects hosts that this policy applies to.
 For now only ~ (none) and {} (all) is supported.<br/>
           <br/>
-            <i>Validations</i>:<li>!has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.</li>
+            <i>Validations</i>: !has(self.matchLabels) && !has(self.matchExpressions): The hostSelector should be either null or {}.
         </td>
         <td>false</td>
       </tr><tr>
@@ -24197,7 +23531,7 @@ For now only ~ (none) and {} (all) is supported.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.containerSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)
 
 
 ContainerSelector selects containers that this policy applies to.
@@ -24235,7 +23569,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.containerSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadscontainerselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadscontainerselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -24282,7 +23616,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.hostSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)
 
 
 HostSelector selects hosts that this policy applies to.
@@ -24318,7 +23652,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.hostSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadshostselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadshostselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that
@@ -24365,7 +23699,7 @@ merge patch.<br/>
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.podSelector
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloads)
 
 
 PodSelector selects pods that this policy applies to
@@ -24400,7 +23734,7 @@ operator is "In", and the values array contains only "value". The requirements a
 
 
 ### TracingPolicyNamespaced.spec.usdts[index].selectors[index].matchWorkloads.podSelector.matchExpressions[index]
-<sup><sup>[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadspodselector)</sup></sup>
+[↩ Parent](#tracingpolicynamespacedspecusdtsindexselectorsindexmatchworkloadspodselector)
 
 
 A label selector requirement is a selector that contains values, a key, and an operator that

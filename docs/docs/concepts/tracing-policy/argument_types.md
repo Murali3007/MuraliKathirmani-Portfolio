@@ -15,8 +15,8 @@ List of described data types:
 - [`uint16`](#uint16)
 - [`int, sint32, int32`](#int-sint32-int32)
 - [`uint32`](#uint32)
-- [`long, sint64, int64`](#long)
-- [`ulong, uint64, size_t`](#ulong)
+- [`long, sint64, int64`](#long-sint64-int64)
+- [`ulong, uint64, size_t`](#ulong-uint64-size_t)
 - [`string`](#string)
 - [`skb`](#skb)
 - [`sock`](#sock)
@@ -87,13 +87,9 @@ The data type extracts 32-bit signed value.
 
 The data type extracts 32-bit unsigned value.
 
-<a id="long"></a>
-
 ## `long, sint64, int64`
 
 The data type extracts 64-bit signed value.
-
-<a id="ulong"></a>
 
 ## `ulong, uint64, size_t`
 

@@ -1,0 +1,35 @@
+---
+title: Building This Portfolio with Docusaurus
+description: How I organise Markdown, React components and GitHub Pages deployments for different readers.
+---
+import Link from '@docusaurus/Link';
+
+# Building This Portfolio with Docusaurus
+
+A recruiter needs a resume. An engineer may want to inspect an error response. A reader coming from Medium wants a story. I wanted each reader to reach the right material without first reading my biography.
+
+## Choosing a structure
+
+I chose Docusaurus because its documentation plugin gives related pages a sidebar, while React pages let me design a different starting point for the portfolio. I kept the technical collection and creative writing in separate plugin instances. Moving the Tetragon files would have shortened some URLs but broken existing bookmarks, so I changed their navigation instead.
+
+## Writing and assembling pages
+
+I use Markdown for long-form prose and MDX when a reader benefits from an interaction. The PulsePay examples and simulator share the same fictional payment data. The project cards and case studies share descriptions and links. CSS Modules isolate component layouts; shared colour and type variables keep the two themes consistent.
+
+## From a change to a published page
+
+1. Edit the source and inspect the local preview. Check keyboard focus, narrow screens and both themes.
+2. Review the Git diff and run the production build. Test the Worker with simulated responses, not real email.
+3. A push to the main branch or a manual GitHub Actions run installs dependencies with npm and runs the Worker tests.
+4. When configured, the workflow deploys the Cloudflare Worker and passes its public endpoint to Docusaurus. Resend credentials stay on the server.
+5. Docusaurus renders static pages. GitHub Actions uploads the build and deploys it to GitHub Pages.
+
+## What changed after review
+
+A form before a resume download added friction to a common hiring task. I replaced it with a direct PDF link. The whitepaper still asks for a reason, but its online text remains open. For accessibility, the homepage process uses native disclosures, and examples work without a mouse.
+
+A recurring source of broken links was the project prefix on GitHub Pages. I use Docusaurus links for internal navigation and resolve static assets against the configured base URL.
+
+[Inspect the workflow](https://github.com/Murali3007/MuraliKathirmani-Portfolio/blob/main/.github/workflows/deploy.yml) · <Link to="/projects/">Read the project case studies</Link>
+
+[Read my editorial conventions](/markdown-page/)

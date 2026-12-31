@@ -4,11 +4,12 @@ import styles from './Download.module.css';
 
 export default function Download({file}) {
   const dialog = useRef(null);
+  const pending = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const {contactEndpoint} = useDocusaurusContext().siteConfig.customFields;
   const endpoint = new URL('/download', contactEndpoint || 'https://murali-portfolio-contact.murali-kathirmani.workers.dev');
-  const resume = file === 'resume';
+
 
   async function submit(event) {
     event.preventDefault();
@@ -19,10 +20,14 @@ export default function Download({file}) {
     const reason = data.get('reason').trim();
     if (!reason) return setError('Please enter a reason for downloading.');
     setError('');
+    const controller = new AbortController();
+    pending.current = controller;
+    const timer = setTimeout(() => controller.abort(), 25000);
     setBusy(true);
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
+        signal: controller.signal,
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({file, email, reason}),
       });
@@ -33,7 +38,7 @@ export default function Download({file}) {
       if (!dialog.current?.open) return;
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = resume ? 'Murali-Kathirmani-Resume.pdf' : 'consensus-mechanisms.pdf';
+      link.download = 'consensus-mechanisms.pdf';
       document.body.append(link);
       link.click();
       link.remove();
@@ -41,8 +46,10 @@ export default function Download({file}) {
       dialog.current.close();
       form.reset();
     } catch {
-      setError('The download could not start. Please try again.');
+      if (dialog.current?.open) setError('The download could not start. Please try again.');
     } finally {
+      clearTimeout(timer);
+      pending.current = null;
       setBusy(false);
     }
   }
@@ -51,12 +58,12 @@ export default function Download({file}) {
     <>
       <button className="button button--primary margin-right--md" disabled={busy}
         onClick={() => {setError(''); dialog.current.showModal();}}>
-        {resume ? 'Download resume (PDF)' : 'Download PDF'}
+        Request whitepaper PDF
       </button>
-      <dialog ref={dialog} aria-labelledby="download-title" className={styles.dialog}>
+      <dialog ref={dialog} onClose={() => pending.current?.abort()} aria-labelledby="download-title" className={styles.dialog}>
         <form onSubmit={submit}>
-          <h2 id="download-title">{resume ? 'Download resume' : 'Download whitepaper'}</h2>
-          <p>Both fields are required. Your details are checked for this download only.</p>
+          <h2 id="download-title">Download whitepaper</h2>
+          <p>Enter your email and reason to download the PDF. You can read the full paper online without submitting this form.</p>
           <label>Email address
             <input type="email" name="email" autoComplete="email" required maxLength={254}
               pattern=".+@.+[.].+" placeholder="you@example.com" />

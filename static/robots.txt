@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://murali3007.github.io/MuraliKathirmani-Portfolio/sitemap.xml

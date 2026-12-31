@@ -1,0 +1,5 @@
+.story {display:grid; grid-template-columns: 34% 1fr; gap:1.5rem; margin-block:2rem; font:1.16rem/1.6 var(--ifm-heading-font-family);}
+.story img {width:100%; aspect-ratio:4/5; object-fit:cover;}
+.story small {font: .85rem/1.6 var(--ifm-font-family-base);color:var(--muted);}
+.story h3 {margin:.5rem 0;}
+@media(max-width:700px){.story{grid-template-columns:1fr;gap:.75rem;}.story img{aspect-ratio:16/9;}}

@@ -1,6 +1,6 @@
 ---
 title: Installation
-sidebar_position: 5
+sidebar_position: 3
 description: Install, configure, and verify Tetragon deployments.
 ---
 

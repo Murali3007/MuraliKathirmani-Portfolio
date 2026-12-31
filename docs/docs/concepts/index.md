@@ -1,6 +1,6 @@
 ---
 title: Concepts
-sidebar_position: 2
+sidebar_position: 4
 description: Core ideas behind Tetragon observability and enforcement.
 ---
 

@@ -37,7 +37,9 @@ When loading an out of tree module named `kernel_module_hello.ko` with the comma
 `tetra` CLI will generate the following [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) events:
 
 <details>
+
 <summary> 1. Reading the kernel module from the file system </summary>
+
 
 ```json
 {
@@ -95,10 +97,13 @@ In addition to the process metadata from exec events, [ProcessKprobe](/docs/docs
 - `security_kernel_read_file`: the kernel security hook when the kernel loads file specified by user space.
 - `file_arg`: the full path of the kernel module on the file system.
 
+
 </details>
 
 <details>
+
 <summary> 2. Finalize loading of kernel modules </summary>
+
 
 ```json
 {
@@ -155,6 +160,7 @@ This [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) event contains
 - [`module_arg`](/docs/docs/reference/grpc-api#kernelmodule): the kernel module information, it contains:
   - `name`: the name of the kernel module as a string.
   - [`tainted`](/docs/docs/reference/grpc-api#taintedbitstype): the module tainted flags that will be applied on the kernel. In the example above, it indicates we are loading an out-of-tree module, that is unsigned module which may compromise the integrity of our system.
+
 
 </details>
 
@@ -222,7 +228,9 @@ umount /mnt/xfs.volume/
 `tetra` CLI will generate the following events:
 
 <details>
+
 <summary> 1. Automatic loading of kernel modules </summary>
+
 
 First the `mount` command will trigger an automatic operation to load the `xfs` kernel module.
 
@@ -310,10 +318,13 @@ In addition to the process metadata from exec events, [ProcessKprobe](/docs/docs
   the kernel prefixes the module with the name of the subsystem that requested it. In our case, it's requested
   by the file system subsystem, hence the name is `fs-xfs`.
 
+
 </details>
 
 <details>
+
 <summary> 2. Kernel calls modprobe to load the kernel module </summary>
+
 
 The kernel will then call user space `modprobe` to load the kernel module.
 
@@ -359,10 +370,13 @@ module from the host file system. This is done on behalf of the container and si
 the inherited Linux namespaces including the file system are eventually from the host.
 :::
 
+
 </details>
 
 <details>
+
 <summary> 3. Reading the kernel module from the file system </summary>
+
 
 `modprobe` will read the passed `xfs` kernel module from the host file system.
 
@@ -420,10 +434,13 @@ This [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) event contains
 - `security_kernel_read_file`: the kernel security hook when the kernel loads file specified by user space.
 - `file_arg`: the full path of the kernel module on the host file system.
 
+
 </details>
 
 <details>
+
 <summary> 4. Kernel module signature and sections are parsed </summary>
+
 <p>
 
 The final event is when the kernel is parsing the module sections. If all succeed the module will be loaded.
@@ -481,6 +498,7 @@ This [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) event contains
      or missing then the signature verification was not performed or probably failed. In all cases this means the integrity of the system has been compromised. Depends on kernels compiled with [`CONFIG_MODULE_SIG`](https://docs.kernel.org/admin-guide/module-signing.html) option.
 
 </p>
+
 </details>
 
 
@@ -491,7 +509,9 @@ Using the same [monitor-kernel-modules](https://raw.githubusercontent.com/cilium
 The following [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) event will be generated:
 
 <details>
+
 <summary> Removing kernel modules event </summary>
+
 <p>
 
 ```json
@@ -544,6 +564,7 @@ The following [ProcessKprobe](/docs/docs/reference/grpc-api#processkprobe) event
 ```
 
 </p>
+
 </details>
 
 :::note

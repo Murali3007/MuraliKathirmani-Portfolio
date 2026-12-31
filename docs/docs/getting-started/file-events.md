@@ -1,5 +1,6 @@
 ---
-title: "File Access Monitoring"
+title: File Access Monitoring
+sidebar_position: 6
 weight: 4
 description: "File access traces with Tetragon"
 ---

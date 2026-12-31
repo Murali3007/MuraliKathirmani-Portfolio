@@ -1,5 +1,6 @@
 ---
-title: "Quick Kubernetes Install"
+title: Install Tetragon using Kubernetes
+sidebar_position: 3
 weight: 1
 description: "Discover and experiment with Tetragon in a kubernetes environment"
 ---
@@ -122,6 +123,6 @@ tiefighter                   1/1     Running   0          10s
 xwing                        1/1     Running   0          10s
 ```
 
-## What's Next
+## What’s next
 
-Check for [execution events](/docs/docs/getting-started/execution).
+[Verify the installation](./verification.md) before monitoring events.

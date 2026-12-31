@@ -1,6 +1,6 @@
 ---
 title: Contribution Guide
-sidebar_position: 3
+sidebar_position: 8
 description: Build, test, document, and contribute to Tetragon.
 ---
 

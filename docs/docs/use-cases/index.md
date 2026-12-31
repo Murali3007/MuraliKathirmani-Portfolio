@@ -1,6 +1,6 @@
 ---
 title: Use Cases
-sidebar_position: 8
+sidebar_position: 5
 description: Apply Tetragon to practical runtime security workflows.
 ---
 

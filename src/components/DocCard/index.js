@@ -8,7 +8,7 @@ export default function DocCard({title, description, to, eyebrow}) {
       {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
       <span className={styles.title}>{title}</span>
       <span className={styles.description}>{description}</span>
-      <span className={styles.action}>Read more <span aria-hidden="true">-&gt;</span></span>
+      <span className={styles.action}>Explore {title} <span aria-hidden="true">-&gt;</span></span>
     </Link>
   );
 }

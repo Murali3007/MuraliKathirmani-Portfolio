@@ -37,14 +37,15 @@ docker run --name tetragon --rm -d \
 ```
 </TabItem>
 <TabItem value="systemd" label="systemd">
+```shell
 # Change configuration inside /etc/tetragon/ then restart systemd service.
 # Example:
 #   1. As a privileged user, write to the file /etc/tetragon/tetragon.conf.d/export-file
 #      the path where to export events, example "/var/log/tetragon/tetragon.log"
-#   2. Bind mount host /etc/tetragon into container /etc/tetragon
 # Tetragon events will be exported to /var/log/tetragon/tetragon.log
 echo "/var/log/tetragon/tetragon.log" > /etc/tetragon/tetragon.conf.d/export-file
 systemctl restart tetragon
+```
 </TabItem>
 </Tabs>
 
@@ -64,12 +65,15 @@ run Tetragon with `enable-process-cred` setting set.
 <Tabs>
 
 <TabItem value="kubernetes" label="Kubernetes">
+```shell
 kubectl edit cm -n kube-system tetragon-config
 # Change "enable-process-cred" from "false" to "true", then save and exit
 # Restart Tetragon daemonset
 kubectl rollout restart -n kube-system ds/tetragon
+```
 </TabItem>
 <TabItem value="docker" label="Docker">
+```shell
 echo "true" > /etc/tetragon/tetragon.conf.d/enable-process-cred
 docker run --name tetragon --rm -d \
   --pid=host --cgroupns=host --privileged \
@@ -78,12 +82,15 @@ docker run --name tetragon --rm -d \
   -v /var/log/tetragon:/var/log/tetragon \
   quay.io/cilium/tetragon:&lt;TETRAGON_VERSION&gt; \
   /usr/bin/tetragon
+```
 </TabItem>
 <TabItem value="systemd" label="systemd">
+```shell
 # Write to the drop-in file /etc/tetragon/tetragon.conf.d/enable-process-cred  true
 # Run the following as a privileged user then restart tetragon service
 echo "true" > /etc/tetragon/tetragon.conf.d/enable-process-cred
 systemctl restart tetragon
+```
 </TabItem>
 </Tabs>
 

@@ -1,5 +1,6 @@
 ---
-title: "Network Monitoring"
+title: Network Monitoring
+sidebar_position: 7
 weight: 5
 description: "Network access traces with Tetragon"
 ---

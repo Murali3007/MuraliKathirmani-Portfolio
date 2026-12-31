@@ -52,42 +52,54 @@ referred to as aarch64 or Apple Silicon for Mac computers.
 <Tabs>
 
 <TabItem value="linux-amd64" label="Linux amd64">
+```shell
 curl -L https://github.com/cilium/tetragon/releases/latest/download/tetra-linux-amd64.tar.gz | tar -xz
 sudo mv tetra /usr/local/bin
+```
 </TabItem>
 
 <TabItem value="linux-arm64" label="Linux arm64">
+```shell
 curl -L https://github.com/cilium/tetragon/releases/latest/download/tetra-linux-arm64.tar.gz | tar -xz
 sudo mv tetra /usr/local/bin
+```
 </TabItem>
 
 <TabItem value="macos-amd64" label="macOS amd64">
+```shell
 curl -L https://github.com/cilium/tetragon/releases/latest/download/tetra-darwin-amd64.tar.gz | tar -xz
 sudo mv tetra /usr/local/bin
+```
 </TabItem>
 
 <TabItem value="macos-arm64" label="macOS arm64">
+```shell
 curl -L https://github.com/cilium/tetragon/releases/latest/download/tetra-darwin-arm64.tar.gz | tar -xz
 sudo mv tetra /usr/local/bin
+```
 </TabItem>
 
 <TabItem value="windows-amd64" label="Windows amd64">
+```shell
 curl -LO https://github.com/cilium/tetragon/releases/latest/download/tetra-windows-amd64.tar.gz
 tar -xzf tetra-windows-amd64.tar.gz
 # move the binary in a directory in your PATH
+```
 </TabItem>
 
 <TabItem value="windows-arm64" label="Windows arm64">
+```shell
 curl -LO https://github.com/cilium/tetragon/releases/latest/download/tetra-windows-arm64.tar.gz
 tar -xzf tetra-windows-arm64.tar.gz
 # move the binary in a directory in your PATH
+```
 </TabItem>
 </Tabs>
 
 ### Install using homebrew
 
 [Homebrew](https://brew.sh/) is a package manager for macOS and Linux.
-[A formulae is available](https://formulae.brew.sh/formula/tetra#default) to
+[A formula is available](https://formulae.brew.sh/formula/tetra#default) to
 fetch precompiled binaries. You can also use it to build from sources (using the
 `--build-from-source` flag) with a Go dependency.
 

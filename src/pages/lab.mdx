@@ -1,0 +1,44 @@
+---
+title: Documentation Lab
+description: Compare three edits, audit a fictional setup guide and trace a support question into a documentation change.
+---
+import Lab from '../components/Lab';
+
+# Documentation Lab
+
+These independent demonstrations use fictional products and support questions, not employer documents or customer data.
+
+## Before and after
+
+Choose a tab to compare the original, the edit and the reasoning behind it.
+
+<Lab />
+
+## Usability audit: invite a cashier
+
+**Objective:** Help a shop manager invite a cashier without giving them administrative privileges.
+
+**Draft:** “Add the user in Staff. Set access, submit and check back later. If you get an error, try again.”
+
+| Issue | Severity | Recommended change | Revised content |
+| --- | --- | --- | --- |
+| Missing permissions | High | State the prerequisite first. | Sign in as a store administrator. |
+| **Staff** does not match the menu label | Medium | Match the menu label. | Open **Team → Members**. |
+| Unclear role selection | High | Identify the minimum role. | Select **Invite**, enter the work email and choose **Cashier**. |
+| Missing expected result | Medium | Describe the visible state. | Select **Send invite**. Confirm that **Pending** appears beside the email. |
+| Generic error | High | Give a recovery path. | **Already invited**: find the pending invitation and select **Resend** instead of creating another account. |
+
+High means a reader could be blocked or assign the wrong access. Medium means avoidable confusion or rework.
+
+## From a support ticket to a guide
+
+**Hypothetical case:** “The new cashier hasn’t received an invitation. Should I add them again?”
+
+1. **Find the pattern.** Group questions about missing messages and duplicate invitations by task, not by exact phrasing.
+2. **Identify the gap.** The draft ends at submission. It never tells managers where to look for a pending invitation.
+3. **Validate behaviour.** In a test store, ask a product specialist to confirm who can resend, what status appears and how duplicate addresses are handled.
+4. **Revise.** Add the status check and recovery instruction from the audit. Include an annotated example using a fictional address.
+5. **Publish.** Link the checked instructions from the invitation screen and the support reply template.
+6. **Evaluate.** Compare repeat questions per invitation before and after publication. Review unresolved examples before attributing any change to the guide.
+
+This is an evaluation plan, not a measured outcome.

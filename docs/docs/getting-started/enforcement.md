@@ -1,5 +1,6 @@
 ---
-title: "Policy Enforcement"
+title: Policy Enforcement
+sidebar_position: 8
 weight: 6
 description: "Enforcing restrictions with Tetragon"
 ---

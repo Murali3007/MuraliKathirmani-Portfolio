@@ -1,0 +1,117 @@
+---
+title: PulsePay — Payment API Documentation
+description: Explore synthetic payment, lookup and refund examples, including error recovery in a local sandbox.
+---
+import Pulse, {Example} from '../components/Pulse';
+
+# PulsePay — Payment API Documentation
+
+[Compare scenarios](#sandbox-environment) ? [Create](#create-a-payment) ? [Retrieve](#retrieve-a-payment) ? [Refund](#refund-a-payment) ? [Handle errors](#error-handling)
+
+PulsePay is an independent, fictional portfolio project. It demonstrates how to integrate a payment API without using a real gateway. The examples use a reserved domain and synthetic identifiers. Never enter real credentials or card information.
+
+## Getting started
+
+You need a browser and familiarity with HTTP and JSON. No account or installation is required.
+
+1. Choose **Successful payment** in the sandbox. Find the ID in the 201 response.
+2. Choose **Retrieve payment**. Check that the ID, currency and amount match.
+3. Switch to **Payment timeout**. Use `payment_id` from the 504 response to look up the attempt.
+4. Choose **Successful refund** to inspect a separate full-refund example.
+
+## Sandbox environment
+
+Each selection loads an independent, fixed example in this browser. Nothing is sent, charged or saved. The code tabs illustrate what an integration would look like; the host does not resolve.
+
+<Pulse />
+
+## Authentication
+
+Send `Authorization: Bearer pp_test_demo` from a server in the fictional integration. A missing or invalid token returns **401**. Never embed a production secret in a browser bundle.
+
+## API conventions
+
+Base URL: `https://api.pulsepay.example/v1`. Use JSON. All POST requests require `Content-Type: application/json` and an `Idempotency-Key` string unique to the operation. The same key and payload replay the original result. Reusing a key with a different payload returns **409**. Preserve the original key when retrying an unchanged request.
+
+## Create a payment
+
+`POST /payments` creates a USD payment. A successful response returns **201** with a payment ID. Confirm the status, not just the HTTP code.
+
+| Body field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| amount | integer | Yes | Positive number of cents. 1250 means USD 12.50. |
+| currency | string | Yes | Only USD is supported in this example. |
+| source | string | Yes | Use tok_demo_ok, tok_demo_decline or tok_demo_timeout. |
+| reference | string | No | Merchant order reference, up to 64 characters. |
+
+<Example name="Successful payment" />
+
+## Retrieve a payment
+
+`GET /payments/{payment_id}` requires the payment ID (string) in the path. Use the returned status to reconcile an attempt. A missing record returns **404**.
+
+<Example name="Retrieve payment" />
+
+## Refund a payment
+
+`POST /payments/{payment_id}/refunds` requires the original payment ID (string) and a new idempotency key. Only a succeeded payment can be refunded. This version supports full refunds only.
+
+| Body field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| amount | integer | Yes | Must equal the full original amount in cents. |
+| reason | string | No | Internal explanation, up to 120 characters. |
+
+<Example name="Successful refund" />
+
+## Payment statuses
+
+| Status | Next action |
+| --- | --- |
+| pending | Wait for an event or retrieve the payment again. |
+| succeeded | Reconcile the order before fulfilment. |
+| declined | Request a new payment method. |
+| refunded | Record the refund and do not fulfil the original order. |
+
+## Webhooks
+
+In this fictional contract, the service posts a notification to the merchant’s configured HTTPS endpoint when status changes. The sandbox never calls an endpoint.
+
+```json
+{"id":"evt_demo_01","type":"payment.succeeded","payment_id":"pay_demo_01"}
+```
+
+Treat the notification as a hint, not proof of payment. Save the event ID and queued work in one transaction before returning **204**. Acknowledge duplicate IDs without queuing the work again. Retrieve the payment using the authenticated API before updating the order. Repeated or out-of-order events must not trigger duplicate fulfilment.
+
+## Error handling
+
+For example, an amount of zero returns **400**:
+
+```json
+{"error":"invalid_amount","field":"amount"}
+```
+
+| HTTP | Error | Recovery |
+| --- | --- | --- |
+| 400 | invalid_amount | Correct the amount and use a new key. |
+| 401 | unauthorised | Check the Bearer header and test token. |
+| 402 | payment_declined | Use a different source and a new key. |
+| 404 | payment_not_found | Check the payment ID, not the order reference. |
+| 409 | idempotency_conflict | Check whether the payload changed. |
+| 409 | already_refunded | Retrieve the original payment; do not refund again. |
+| 504 | timeout | Look up the returned payment_id before retrying. |
+
+## Troubleshooting
+
+**The checkout timed out. Should I create a second payment?** No. If you have an ID, retrieve it. If the connection failed before you received an ID, replay the exact request with the original key. Do not invent a new key while the outcome is uncertain.
+
+**The refund response has a different ID.** The ID starting with `ref_` identifies the refund. Use its `payment_id` for the payment lookup.
+
+## Frequently asked questions
+
+**Can I run the snippets against a server?** No. Use the local scenario selector. The Python examples assume Python 3 with `requests` installed. The JavaScript examples use a Node.js ES module with built-in `fetch` (Node.js 20 or later).
+
+**Why does the example still show a successful payment after a refund?** The scenarios are independent snapshots, not a shared ledger.
+
+## Release notes
+
+**1.0 — 31 December 2026.** Initial fictional contract: USD payments, lookup, full refunds, status notifications and six local scenarios.

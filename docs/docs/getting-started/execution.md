@@ -1,26 +1,19 @@
 ---
-title: "Execution Monitoring"
+title: Execution Monitoring
+sidebar_position: 5
 weight: 3
 description: "Execution traces with Tetragon"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-At the core of Tetragon is the tracking of all executions in a Kubernetes cluster,
-virtual machines, and bare metal systems. This creates the foundation that allows
-Tetragon to attribute all system behavior back to a specific binary and its
-associated metadata (container, Pod, Node, and cluster).
+Use `tetra getevents` to see which binary ran, where it ran and how it exited.
 
 ## Observe Tetragon execution events
 
-Tetragon exposes the execution events over JSON logs and GRPC stream. The user
-can then observe all executions in the system.
+Start the demo application for [Kubernetes](./install-k8s.md) or [Docker](./install-docker.md) first. Open two terminals. In the first, start the event stream for your environment.
 
-Use the following instructions to observe execution events. These instructions
-assume you have deployed the Cilium [demo application](https://docs.cilium.io/en/stable/gettingstarted/demo/)
-in your environment.
-
-<Tabs>
+<Tabs groupId="execution-environment">
 <TabItem value="kubernetes-single-node" label="Kubernetes (single node)">
 
 For a single node Kubernetes cluster, you can target the Tetragon DaemonSet with
@@ -50,16 +43,13 @@ Kubernetes node as the "xwing" Pod:
 POD=$(kubectl -n kube-system get pods -l 'app.kubernetes.io/name=tetragon' -o name --field-selector spec.nodeName=$(kubectl get pod xwing -o jsonpath='{.spec.nodeName}'))
 ```
 
-Once you have the identified the matching Pod, then target it with a `kubectl
-exec` to run the `tetra getevents` command.
+Start the stream on that pod:
 
 ```shell
 kubectl exec -ti -n kube-system $POD -c tetragon -- tetra getevents -o compact --pods xwing
 ```
 
-Because the Tetragon Pod where you are running `tetra getevents` in on the same
-node as the "xwing" Pod, the command will return the execution events captured
-by Tetragon.
+Keep this shell open so you can reuse `$POD` later.
 
 </TabItem>
 
@@ -72,19 +62,23 @@ docker exec tetragon tetra getevents -o compact
 
 </Tabs>
 
-The `tetra get-events -o compact` command returns a compact form of the execution
-events. To trigger an execution event, you will run a `curl` command inside the
-"xwing" Pod/container.
+In the second terminal, run `curl` inside the xwing container. Watch the first terminal for the process and exit events.
 
-<Tabs>
+<Tabs groupId="execution-environment">
 <TabItem value="kubernetes-single-node" label="Kubernetes (single node)">
+```shell
 kubectl exec -ti xwing -- bash -c 'curl https://ebpf.io/applications/#tetragon'
+```
 </TabItem>
 <TabItem value="kubernetes-multiple-nodes" label="Kubernetes (multiple nodes)">
+```shell
 kubectl exec -ti xwing -- bash -c 'curl https://ebpf.io/applications/#tetragon'
+```
 </TabItem>
 <TabItem value="docker" label="Docker">
+```shell
 docker exec -ti starwars-xwing-1 curl https://ebpf.io/applications/#tetragon
+```
 </TabItem>
 </Tabs>
 
@@ -100,20 +94,25 @@ is very similar.
 
 The compact execution event contains the event type, the pod name, the binary
 and the args. The exit event will include the return code; in the case of the
-`curl` command above, the return code was 60.
+`curl` command above, exit code `60` means certificate verification failed. The trace confirms that the process ran, not that the HTTPS request succeeded.
 
-For the complete execution event in JSON format remove the `-o compact` option
-from the `tetra getevents` command.
+To see JSON, stop the stream with Ctrl+C in the first terminal, run the command below and repeat the curl command in the second terminal.
 
-<Tabs>
+<Tabs groupId="execution-environment">
 <TabItem value="kubernetes-single-node" label="Kubernetes (single node)">
+```shell
 kubectl exec -ti -n kube-system ds/tetragon -c tetragon -- tetra getevents --pods xwing
+```
 </TabItem>
 <TabItem value="kubernetes-multiple-nodes" label="Kubernetes (multiple nodes)">
+```shell
 kubectl exec -ti -n kube-system $POD -c tetragon -- tetra getevents --pods xwing
+```
 </TabItem>
 <TabItem value="docker" label="Docker">
+```shell
 docker exec -ti tetragon tetra getevents
+```
 </TabItem>
 </Tabs>
 

@@ -1,6 +1,6 @@
 const origin = 'https://murali3007.github.io';
 const recipient = 'murali.kathirmani@gmail.com';
-const reasons = ['Collaboration', 'Work opportunity', 'Building community', 'Other'];
+const reasons = ['Employment opportunity', 'Professional collaboration', 'Community engagement', 'Portfolio feedback', 'Collaboration', 'Work opportunity', 'Building community', 'Other'];
 
 export default {
   async fetch(request, env, files) {
@@ -41,12 +41,12 @@ export default {
     if (!data || typeof data !== 'object') return respond(400);
     if (path === '/download') {
       const {file, email, reason} = data;
-      if (!['resume', 'whitepaper'].includes(file) ||
+      if (file !== 'whitepaper' ||
           typeof reason !== 'string' || !reason.trim() || reason.length > 300 ||
           typeof email !== 'string' || email.length > 254 ||
           !/^[a-z0-9_%+'-]+(?:\.[a-z0-9_%+'-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(email) ||
           email.indexOf('@') > 64) return respond(400);
-      const filename = file === 'resume' ? 'Murali-Kathirmani-Resume.pdf' : 'consensus-mechanisms.pdf';
+      const filename = 'consensus-mechanisms.pdf';
       return new Response(files[file], {headers: {
         ...headers,
         'Content-Type': 'application/pdf',

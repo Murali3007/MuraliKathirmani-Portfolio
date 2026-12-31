@@ -6,7 +6,7 @@ const email = 'murali.kathirmani@gmail.com';
 const worker = 'https://murali-portfolio-contact.murali-kathirmani.workers.dev/contact';
 
 export default function ReachOut({standalone = false}) {
-  const Heading = standalone ? 'h1' : 'h2';
+  const Heading = standalone ? 'h1' : 'h3';
   const endpoint = useDocusaurusContext().siteConfig.customFields.contactEndpoint || worker;
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -58,8 +58,11 @@ export default function ReachOut({standalone = false}) {
 
   return (
     <section id="reach-out" className={styles.contact}>
-      <Heading>Reach out to me</Heading>
-      <p>Share your details and I’ll reply to your email address.</p>
+      <Heading>{standalone ? 'Let’s work together.' : 'Reach out to me'}</Heading>
+      {standalone && <>
+        <p>For writing roles, project enquiries or feedback, email <a href={'mailto:' + email}>{email}</a> or use the form below.</p>
+        <p><a href="https://www.linkedin.com/in/murali-kathirmani/">LinkedIn</a> · <a href="https://github.com/Murali3007">GitHub</a></p>
+      </>}
       <form onSubmit={send} onChange={() => {setSent(false); setError('');}}>
         <fieldset disabled={sending}>
           <input type="hidden" name="website" defaultValue="" />
@@ -71,9 +74,10 @@ export default function ReachOut({standalone = false}) {
           <label>Reason for reaching out
             <select name="reason" required value={reason} onChange={event => setReason(event.target.value)}>
               <option value="" disabled>Select a reason</option>
-              <option>Collaboration</option>
-              <option>Work opportunity</option>
-              <option>Building community</option>
+              <option>Professional collaboration</option>
+              <option>Employment opportunity</option>
+              <option>Community engagement</option>
+              <option>Portfolio feedback</option>
               <option>Other</option>
             </select>
           </label>
@@ -92,7 +96,7 @@ export default function ReachOut({standalone = false}) {
         </div>
         {error && <p className={styles.error} role="alert">{error}</p>}
       </form>
-      <p>Prefer to email directly? <a href={'mailto:' + email}>{email}</a></p>
+      {!standalone && <p>Prefer to email directly? <a href={'mailto:' + email}>{email}</a></p>}
     </section>
   );
 }

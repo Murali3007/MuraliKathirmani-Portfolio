@@ -1,5 +1,6 @@
 ---
-title: "Quick Local Docker Install"
+title: Install Tetragon using Docker
+sidebar_position: 2
 weight: 2
 description: "Discover and experiment with Tetragon on your local Linux host"
 aliases: ["/docs/tutorials/try-tetragon-linux"]
@@ -56,6 +57,6 @@ cace79752d94   quay.io/cilium/json-mock:v1.3.8   "bash /run.sh"           34 sec
 7b60618ca8bd   quay.io/cilium/starwars:v2.1      "/starwars-docker --…"   34 seconds ago   Up 33 seconds   0.0.0.0:8080->80/tcp, :::8080->80/tcp   starwars-deathstar-1
 ```
 
-## What's next
+## What’s next
 
-Check for [execution events](/docs/docs/getting-started/execution).
+[Verify the installation](./verification.md) before monitoring events.
