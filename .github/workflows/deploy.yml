@@ -25,11 +25,38 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Test contact handler
+        run: node --test contact-worker/index.test.mjs
+
+      - name: Deploy contact service when configured
+        working-directory: contact-worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ vars.RESEND_FROM }}
+        run: |
+          if [[ -z "$CLOUDFLARE_ACCOUNT_ID$CLOUDFLARE_API_TOKEN$RESEND_API_KEY" ]]; then
+            echo "Using email drafts until the contact service is configured."
+            exit 0
+          fi
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing account ID}" "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare token}" "${RESEND_API_KEY:?Missing Resend key}"
+          umask 077
+          config=$(mktemp --suffix=.json)
+          trap 'rm -f "$config"' EXIT
+          jq -n '{RESEND_API_KEY:env.RESEND_API_KEY, RESEND_FROM:(if env.RESEND_FROM == "" then "onboarding@resend.dev" else env.RESEND_FROM end)}' > "$config"
+          unset RESEND_API_KEY
+          npx --yes wrangler@4.177.0 deploy --secrets-file "$config" | tee "$RUNNER_TEMP/worker-deploy.log"
+          url=$(grep -Eo 'https://murali-portfolio-contact\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/worker-deploy.log" | head -1)
+          test -n "$url"
+          echo "CONTACT_ENDPOINT=$url/contact" >> "$GITHUB_ENV"
+        shell: bash
 
       - name: Build Docusaurus site
         run: npm run build

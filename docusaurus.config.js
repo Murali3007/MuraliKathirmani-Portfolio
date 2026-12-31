@@ -17,6 +17,7 @@ const config = {
 
   organizationName: 'Murali3007',
   projectName: 'MuraliKathirmani-Portfolio',
+  customFields: {contactEndpoint: process.env.CONTACT_ENDPOINT || ''},
 
   onBrokenLinks: 'warn',
 

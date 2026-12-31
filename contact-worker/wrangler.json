@@ -1,0 +1,10 @@
+{
+  "name": "murali-portfolio-contact",
+  "main": "index.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    {"name": "CONTACT_LIMIT", "namespace_id": "72941", "simple": {"limit": 3, "period": 60}}
+  ]
+}
