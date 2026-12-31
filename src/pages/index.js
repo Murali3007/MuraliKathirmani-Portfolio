@@ -1,7 +1,7 @@
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
-import ReachOut from '../components/ReachOut';
+import {Redirect, useLocation} from '@docusaurus/router';
 import About from '../components/About.mdx';
 import styles from './index.module.css';
 
@@ -13,12 +13,16 @@ const sections = [
 ];
 
 export default function Home() {
+  const {hash} = useLocation();
+  const contactUrl = useBaseUrl('/reach-out/');
+  const portraitUrl = useBaseUrl('/img/murali-kathirmani.jpeg');
+  if (hash === '#reach-out') return <Redirect to={contactUrl} />;
   return (
     <Layout title="About Me" description="I simplify complex technology through clear, structured, and user-focused documentation.">
       <main className={styles.portfolio}>
         <header>
           <div className={styles.portrait}>
-            <img src={useBaseUrl('/img/murali-kathirmani.jpeg')} alt="Murali Kathirmani" width="768" height="768" />
+            <img src={portraitUrl} alt="Murali Kathirmani" width="768" height="768" />
           </div>
           <p className={styles.label}>About Me</p>
           <h1>Murali Kathirmani</h1>
@@ -38,7 +42,6 @@ export default function Home() {
             );
           })}
         </nav>
-        <ReachOut />
       </main>
     </Layout>
   );

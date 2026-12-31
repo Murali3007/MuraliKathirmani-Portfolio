@@ -120,6 +120,11 @@ html[data-theme] {
   border-radius: 4px;
 }
 
+@media (min-width: 997px) and (max-width: 1199px) {
+  .navbar__title { font-size: 1.05rem; }
+  .navbar__link { padding-inline: .45rem; font-size: .75rem; }
+}
+
 @media (max-width: 480px) {
   .navbar__title { font-size: .88rem; }
   .markdown { font-size: 1.05rem; }

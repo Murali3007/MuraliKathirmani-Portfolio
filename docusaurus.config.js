@@ -69,17 +69,20 @@ const config = {
         title: "Murali Kathirmani's Portfolio",
 
         items: [
+          {to: '/resume/', label: 'Resume', position: 'left'},
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
             label: 'Documentation',
           },
+          {to: '/whitepapers/consensus-mechanisms/', label: 'Whitepaper', position: 'left'},
           {
             to: '/articles',
             label: 'Creative Articles',
             position: 'left',
           },
+          {to: '/reach-out/', label: 'Reach Out', position: 'left'},
           {
             href: 'https://github.com/Murali3007/MuraliKathirmani-Portfolio',
             label: 'GitHub',

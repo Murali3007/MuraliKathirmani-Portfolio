@@ -5,7 +5,8 @@ import styles from './ReachOut.module.css';
 const email = 'murali.kathirmani@gmail.com';
 const worker = 'https://murali-portfolio-contact.murali-kathirmani.workers.dev/contact';
 
-export default function ReachOut() {
+export default function ReachOut({standalone = false}) {
+  const Heading = standalone ? 'h1' : 'h2';
   const endpoint = useDocusaurusContext().siteConfig.customFields.contactEndpoint || worker;
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -57,7 +58,7 @@ export default function ReachOut() {
 
   return (
     <section id="reach-out" className={styles.contact}>
-      <h2>Reach out to me</h2>
+      <Heading>Reach out to me</Heading>
       <p>Share your details and I’ll reply to your email address.</p>
       <form onSubmit={send} onChange={() => {setSent(false); setError('');}}>
         <fieldset disabled={sending}>
