@@ -9,6 +9,7 @@ export default function ReachOut() {
   const endpoint = useDocusaurusContext().siteConfig.customFields.contactEndpoint || worker;
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [reason, setReason] = useState('');
   const [error, setError] = useState('');
 
   async function send(event) {
@@ -28,13 +29,16 @@ export default function ReachOut() {
           name: data.get('name').trim(),
           email: data.get('email').trim(),
           mobile: data.get('mobile').trim().replace(/\s+/g, ' '),
-          reason: data.get('reason'),
+          reason,
+          customReason: data.get('customReason')?.trim(),
+          message: data.get('message').trim(),
           website: data.get('website'),
         }),
         signal: controller.signal,
       });
       if (response.status === 204) {
         form.reset();
+        setReason('');
         setSent(true);
       } else if (response.status === 429) {
         setError('Too many attempts. Please wait a minute and try again.');
@@ -64,12 +68,21 @@ export default function ReachOut() {
             <label>Mobile number (optional)<input type="tel" name="mobile" autoComplete="tel" maxLength={30} /></label>
           </div>
           <label>Reason for reaching out
-            <select name="reason" required defaultValue="">
+            <select name="reason" required value={reason} onChange={event => setReason(event.target.value)}>
               <option value="" disabled>Select a reason</option>
               <option>Collaboration</option>
               <option>Work opportunity</option>
               <option>Building community</option>
+              <option>Other</option>
             </select>
+          </label>
+          {reason === 'Other' && (
+            <label>Your reason
+              <input name="customReason" required pattern=".*\S.*" maxLength={100} placeholder="Enter your reason for reaching out" />
+            </label>
+          )}
+          <label>Message (optional)
+            <textarea name="message" rows={4} maxLength={600} placeholder="Write a short note about why you’d like to connect." />
           </label>
           <button type="submit" className="button button--primary">{sending ? 'Sending…' : 'Send message'}</button>
         </fieldset>

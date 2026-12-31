@@ -1,6 +1,6 @@
 const origin = 'https://murali3007.github.io';
 const recipient = 'murali.kathirmani@gmail.com';
-const reasons = ['Collaboration', 'Work opportunity', 'Building community'];
+const reasons = ['Collaboration', 'Work opportunity', 'Building community', 'Other'];
 
 export default {
   async fetch(request, env) {
@@ -38,8 +38,10 @@ export default {
       return respond(400);
     }
     if (!data || typeof data !== 'object') return respond(400);
-    const {name, email, reason, mobile = '', message = '', website = ''} = data;
+    const {name, email, reason, customReason, mobile = '', message = '', website = ''} = data;
     if (website || !reasons.includes(reason) ||
+        (reason === 'Other' && (typeof customReason !== 'string' || !customReason.trim() ||
+          customReason.length > 100 || /[\r\n]/.test(customReason))) ||
         typeof name !== 'string' || !name.trim() || name.length > 100 || /[\r\n]/.test(name) ||
         typeof email !== 'string' || email.length > 254 ||
         !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) ||
@@ -60,8 +62,10 @@ export default {
           reply_to: email,
           subject: 'Portfolio: ' + reason,
           text: [
-            'Name: ' + name.trim(), 'Email: ' + email, 'Reason: ' + reason,
-            ...(mobile ? ['Mobile: ' + mobile] : []), '', message.trim(),
+            'Name: ' + name.trim(), 'Email: ' + email,
+            'Reason: ' + (reason === 'Other' ? customReason.trim() : reason),
+            ...(mobile ? ['Mobile: ' + mobile] : []),
+            ...(message.trim() ? ['', 'Message:', message.trim()] : []),
           ].join('\n'),
         }),
         signal: AbortSignal.timeout(10000),

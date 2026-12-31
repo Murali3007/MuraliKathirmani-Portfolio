@@ -19,7 +19,8 @@ function send(data, overrides = {}, config = env) {
 test('rejects invalid input and limits traffic before delivery', async t => {
   const api = t.mock.method(globalThis, 'fetch', async () => Response.error());
   for (const invalid of [{email: 'a@b.com,c@d.com'}, {name: ' '}, {message: 'a'.repeat(601)},
-    {reason: 'other'}, {mobile: 'abc'}, {website: 'bot'}]) {
+    {reason: 'other'}, {reason: 'Other'}, {reason: 'Other', customReason: '   '},
+    {reason: 'Other', customReason: 'test\nnext'}, {mobile: 'abc'}, {website: 'bot'}]) {
     assert.equal((await send({...form, ...invalid})).status, 400);
   }
   assert.equal((await send(form, {Origin: 'https://example.org'})).status, 403);
@@ -39,6 +40,12 @@ test('sends only to the owner with visitor Reply-To and handles provider failure
     assert.equal(body.reply_to, form.email);
     assert.equal(body.subject, 'Portfolio: ' + reason);
   }
+  const custom = {...form, reason: 'Other', customReason: 'Mentoring', message: 'Can we talk?'};
+  assert.equal((await send(custom)).status, 204);
+  const payload = JSON.parse(api.mock.calls.at(-1).arguments[1].body);
+  assert.equal(payload.subject, 'Portfolio: Other');
+  assert.ok(payload.text.includes('Reason: Mentoring'));
+  assert.ok(payload.text.includes('Message:\nCan we talk?'));
   api.mock.mockImplementation(async () => Response.error());
   assert.equal((await send(form)).status, 502);
 });
