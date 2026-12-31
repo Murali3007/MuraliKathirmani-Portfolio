@@ -1,34 +1,116 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
 
-/* You can override the default Infima variables here. */
 :root {
-  --doc-card-border: #d9e2e8;
-  --doc-card-background: #ffffff;
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --paper: #f7f4ef;
+  --ink: #1a1814;
+  --muted: #5e584f;
+  --doc-card-border: #cfc7bb;
+  --doc-card-background: #fcfaf6;
+  --ifm-font-color-base: #2e2a25;
+  --ifm-color-primary: #b03224;
+  --ifm-color-primary-dark: #9e2d20;
+  --ifm-color-primary-darker: #952a1f;
+  --ifm-color-primary-darkest: #7b2319;
+  --ifm-color-primary-light: #c23728;
+  --ifm-color-primary-lighter: #ca3929;
+  --ifm-color-primary-lightest: #da5143;
+  --ifm-font-family-base: 'Source Serif 4 Variable', Georgia, serif;
+  --ifm-font-family-monospace: 'IBM Plex Mono', monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-heading-color: var(--ink);
+  --ifm-code-font-size: 90%;
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: var(--muted);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-toc-border-color: var(--doc-card-border);
+  --ifm-button-border-radius: 4px;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, .1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --doc-card-border: #3b4b55;
-  --doc-card-background: #172126;
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+html[data-theme='dark'] {
+  --paper: #1d1b18;
+  --ink: #faf5ec;
+  --muted: #c7beb1;
+  --doc-card-border: #504940;
+  --doc-card-background: #272420;
+  --ifm-font-color-base: #e7dfd4;
+  --ifm-color-primary: #ff9381;
+  --ifm-color-primary-dark: #ff7963;
+  --ifm-color-primary-darker: #ff7059;
+  --ifm-color-primary-darkest: #ff5d43;
+  --ifm-color-primary-light: #ffab9e;
+  --ifm-color-primary-lighter: #ffb9ae;
+  --ifm-color-primary-lightest: #ffdbd5;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, .3);
+}
+
+html[data-theme] {
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--doc-card-background);
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-navbar-link-color: var(--ink);
+  --ifm-color-content-secondary: var(--muted);
+}
+
+.navbar {
+  border-bottom: 2px solid var(--ink);
+}
+
+.navbar__title {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  letter-spacing: -.02em;
+}
+
+.navbar__link, .footer__title, .button {
+  font: 400 .82rem/1.5 var(--ifm-font-family-monospace);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.navbar__link--active {
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+
+.footer.footer--dark {
+  --ifm-footer-background-color: #1a1814;
+  --ifm-footer-title-color: #f7f4ef;
+  --ifm-footer-link-color: #e5ded3;
+  --ifm-footer-link-hover-color: #ffab9e;
+  --ifm-footer-color: #d1c8bc;
+}
+
+.markdown {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.markdown :is(h1, h2, h3) {
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.markdown h2 {
+  border-top: 1px solid var(--doc-card-border);
+  padding-top: 1rem;
+}
+
+.markdown blockquote {
+  border-left-color: var(--ifm-color-primary);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.markdown table, .menu, .table-of-contents, .breadcrumbs {
+  font-family: system-ui, sans-serif;
+}
+
+.markdown table { font-size: .95rem; }
+.menu { font-size: .92rem; }
+
+@media (max-width: 480px) {
+  .navbar__title { font-size: .88rem; }
+  .markdown { font-size: 1.05rem; }
 }
