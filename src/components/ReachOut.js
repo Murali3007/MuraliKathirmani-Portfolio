@@ -1,87 +1,84 @@
-import {useState} from 'react';
+﻿import {useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './ReachOut.module.css';
 
 const email = 'murali.kathirmani@gmail.com';
+const worker = 'https://murali-portfolio-contact.murali-kathirmani.workers.dev/contact';
 
 export default function ReachOut() {
-  const [draft, setDraft] = useState('');
-  const endpoint = useDocusaurusContext().siteConfig.customFields.contactEndpoint;
-  const [status, setStatus] = useState('');
-  const sending = status === 'Sending…';
-  async function compose(event) {
+  const endpoint = useDocusaurusContext().siteConfig.customFields.contactEndpoint || worker;
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+
+  async function send(event) {
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (endpoint) {
-      setStatus('Sending…');
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify(Object.fromEntries(data)),
-          signal: AbortSignal.timeout(15000),
-        });
-        if (response.status === 204) {
-          form.reset();
-          setStatus('Thank you! Your message was accepted for delivery.');
-        } else if (response.status === 429) {
-          setStatus('Too many attempts. Please wait a minute and try again.');
-        } else if (response.status === 400) {
-          setStatus('Please check your name, email address and mobile number.');
-        } else {
-          throw new Error('Contact service unavailable');
-        }
-      } catch {
-        setStatus('I couldn’t confirm delivery. Your text is still here. Please try again or email me directly.');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    setSending(true);
+    setError('');
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: data.get('name').trim(),
+          email: data.get('email').trim(),
+          mobile: data.get('mobile').trim().replace(/\s+/g, ' '),
+          reason: data.get('reason'),
+          website: data.get('website'),
+        }),
+        signal: controller.signal,
+      });
+      if (response.status === 204) {
+        form.reset();
+        setSent(true);
+      } else if (response.status === 429) {
+        setError('Too many attempts. Please wait a minute and try again.');
+      } else if (response.status === 400) {
+        setError('Please check your name, email address and mobile number.');
+      } else {
+        setError('Your message could not be sent. Please try again or email me directly.');
       }
-      return;
+    } catch {
+      setError('Sending could not be confirmed. Please check your connection or email me directly.');
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
     }
-    const name = data.get('name').trim();
-    const phone = data.get('mobile').trim();
-    const reason = data.get('reason');
-    const body = [
-      'Hi Murali,', '', 'My name is ' + name + '.',
-      'Reason for reaching out: ' + reason,
-      ...(phone ? ['Mobile: ' + phone] : []),
-      '', data.get('message').trim(),
-    ].join('\r\n');
-    setDraft(body);
-    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(reason) + '&body=' + encodeURIComponent(body);
   }
 
   return (
     <section id="reach-out" className={styles.contact}>
       <h2>Reach out to me</h2>
-      <p>{endpoint ? 'Send me a message here. I’ll reply to your email address.' : 'Fill in your details, then review and send the draft in your email app.'}</p>
-      <form onSubmit={compose} onChange={() => {setDraft(''); setStatus('');}}>
+      <p>Share your details and I’ll reply to your email address.</p>
+      <form onSubmit={send} onChange={() => {setSent(false); setError('');}}>
         <fieldset disabled={sending}>
-        {endpoint && <>
-          <input hidden name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <input type="hidden" name="website" defaultValue="" />
           <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-        </>}
-        <div className={styles.row}>
-          <label>Name<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} /></label>
-          <label>Mobile number (optional)<input type="tel" name="mobile" autoComplete="tel" maxLength={30} /></label>
-        </div>
-        <label>Reason for reaching out
-          <select name="reason" required defaultValue="">
-            <option value="" disabled>Select a reason</option>
-            <option>Collaboration</option>
-            <option>Work opportunity</option>
-            <option>Building community</option>
-          </select>
-        </label>
-        <label>Message (optional)<textarea name="message" rows={4} maxLength={600} /></label>
-        <button type="submit" className="button button--primary">{endpoint ? (sending ? status : 'Send message') : 'Open email draft'}</button>
+          <div className={styles.row}>
+            <label>Name<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} /></label>
+            <label>Mobile number (optional)<input type="tel" name="mobile" autoComplete="tel" maxLength={30} /></label>
+          </div>
+          <label>Reason for reaching out
+            <select name="reason" required defaultValue="">
+              <option value="" disabled>Select a reason</option>
+              <option>Collaboration</option>
+              <option>Work opportunity</option>
+              <option>Building community</option>
+            </select>
+          </label>
+          <button type="submit" className="button button--primary">{sending ? 'Sending…' : 'Send message'}</button>
         </fieldset>
+        <div role="status" aria-live="polite">
+          {sent && <p className={styles.success}>✓ Thank you! Your message has been sent to Murali.</p>}
+        </div>
+        {error && <p className={styles.error} role="alert">{error}</p>}
       </form>
-      <div role="status">{status}</div>
       <p>Prefer to email directly? <a href={'mailto:' + email}>{email}</a></p>
-      {draft && <div role="status">If your email app did not open, copy this draft into your email service:
-        <textarea aria-label="Email draft" readOnly value={draft} rows={7} onFocus={e => e.target.select()} />
-      </div>}
     </section>
   );
 }
