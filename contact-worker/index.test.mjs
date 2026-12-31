@@ -49,3 +49,23 @@ test('sends only to the owner with visitor Reply-To and handles provider failure
   api.mock.mockImplementation(async () => Response.error());
   assert.equal((await send(form)).status, 502);
 });
+
+test('downloads require a valid address, a nonblank reason and a known PDF', async () => {
+  const files = {resume: 'resume bytes', whitepaper: 'whitepaper bytes'};
+  const download = data => worker.fetch(new Request('https://example.org/download', {
+    method: 'POST',
+    headers: {Origin: 'https://murali3007.github.io', 'Content-Type': 'application/json',
+      'CF-Connecting-IP': '192.0.2.1'},
+    body: JSON.stringify(data),
+  }), env, files);
+  const valid = {file: 'resume', email: 'user+test@example.org', reason: 'Review'};
+  for (const changes of [{file: 'other'}, {email: ''}, {email: 'a@b'}, {email: 'a@b..com'},
+    {reason: null}, {reason: '   '}, {reason: 'a'.repeat(301)}]) {
+    assert.equal((await download({...valid, ...changes})).status, 400);
+  }
+  for (const file of Object.keys(files)) {
+    const result = await download({...valid, file});
+    assert.equal(result.headers.get('Content-Type'), 'application/pdf');
+    assert.equal(await result.text(), files[file]);
+  }
+});

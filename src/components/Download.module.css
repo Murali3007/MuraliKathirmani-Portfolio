@@ -1,0 +1,26 @@
+.dialog {
+  width: min(30rem, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--doc-card-border);
+  border-radius: 8px;
+}
+.dialog::backdrop { background: rgb(20 18 16 / 60%); }
+.dialog form h2 { margin: 0 0 .75rem; padding: 0; border: none; font-size: 1.65rem; }
+.dialog label { display: block; font-weight: 600; }
+.dialog :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  margin: .35rem 0 1rem;
+  background: var(--doc-card-background);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+.dialog button { margin-block: .25rem; }
+.dialog [role="alert"] { color: var(--ifm-color-primary); }

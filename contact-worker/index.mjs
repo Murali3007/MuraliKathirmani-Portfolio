@@ -3,7 +3,7 @@ const recipient = 'murali.kathirmani@gmail.com';
 const reasons = ['Collaboration', 'Work opportunity', 'Building community', 'Other'];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, files) {
     const headers = {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -11,15 +11,16 @@ export default {
       'Cache-Control': 'no-store',
     };
     const respond = status => new Response(null, {status, headers});
-    if (new URL(request.url).pathname !== '/contact') return respond(404);
+    const path = new URL(request.url).pathname;
+    if (path !== '/contact' && path !== '/download') return respond(404);
     if (request.headers.get('Origin') !== origin) return respond(403);
     if (request.method === 'OPTIONS') return respond(204);
     if (request.method !== 'POST') return respond(405);
     if (request.headers.get('Content-Type') !== 'application/json') return respond(415);
-    if (!env.RESEND_API_KEY || !env.RESEND_FROM) return respond(503);
+    if (path === '/contact' && (!env.RESEND_API_KEY || !env.RESEND_FROM)) return respond(503);
     if (Number(request.headers.get('Content-Length')) > 8192) return respond(413);
     const ip = request.headers.get('CF-Connecting-IP');
-    if (!ip || !(await env.CONTACT_LIMIT.limit({key: ip})).success) return respond(429);
+    if (!ip || !(await env.CONTACT_LIMIT.limit({key: path + ':' + ip})).success) return respond(429);
 
     let data;
     try {
@@ -38,6 +39,20 @@ export default {
       return respond(400);
     }
     if (!data || typeof data !== 'object') return respond(400);
+    if (path === '/download') {
+      const {file, email, reason} = data;
+      if (!['resume', 'whitepaper'].includes(file) ||
+          typeof reason !== 'string' || !reason.trim() || reason.length > 300 ||
+          typeof email !== 'string' || email.length > 254 ||
+          !/^[a-z0-9_%+'-]+(?:\.[a-z0-9_%+'-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(email) ||
+          email.indexOf('@') > 64) return respond(400);
+      const filename = file === 'resume' ? 'Murali-Kathirmani-Resume.pdf' : 'consensus-mechanisms.pdf';
+      return new Response(files[file], {headers: {
+        ...headers,
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': 'attachment; filename="' + filename + '"',
+      }});
+    }
     const {name, email, reason, customReason, mobile = '', message = '', website = ''} = data;
     if (website || !reasons.includes(reason) ||
         (reason === 'Other' && (typeof customReason !== 'string' || !customReason.trim() ||
