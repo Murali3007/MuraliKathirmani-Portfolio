@@ -1,5 +1,6 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {load} from 'cheerio';
 
 const root = 'build';
 const base = '/MuraliKathirmani-Portfolio/';
@@ -9,9 +10,10 @@ const external = new Set();
 const titles = new Map();
 
 for (const page of pages) {
-  const html = readFileSync(join(root, page), 'utf8');
+  const $ = load(readFileSync(join(root, page), 'utf8'));
   const pageUrl = new URL(page.replaceAll('\\', '/'), 'https://murali3007.github.io' + base);
-  for (const [, path] of html.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+  for (const element of $('a[href], img[src], script[src], link[href]').toArray()) {
+    const path = element.attribs.href ?? element.attribs.src;
     if (/^(?:data:|mailto:|tel:|#)/.test(path)) continue;
     const url = new URL(path, pageUrl);
     if (url.origin !== pageUrl.origin) {
@@ -25,12 +27,12 @@ for (const page of pages) {
     }
   }
   if (page === '404.html') continue;
-  const title = html.match(/<title[^>]*>(.*?)<\/title>/)?.[1];
-  if (!title || !html.includes('rel="canonical"')) issues.add(page + ': missing title or canonical URL');
+  const title = $('title').first().text().trim();
+  if (!title || !$('link[rel="canonical"]').attr('href')) issues.add(page + ': missing title or canonical URL');
   if (titles.has(title)) console.warn('Shared title:', page, titles.get(title));
   titles.set(title, page);
-  if ((html.match(/<h1\b/g) || []).length !== 1) issues.add(page + ': expected one H1');
-  const ids = [...html.matchAll(/<h[2-6]\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+  if ($('h1').length !== 1) issues.add(page + ': expected one H1');
+  const ids = $('h2,h3,h4,h5,h6').filter('[id]').map((_, el) => el.attribs.id).get();
   if (new Set(ids).size !== ids.length) issues.add(page + ': duplicate heading ID');
 }
 
